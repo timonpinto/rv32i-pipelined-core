@@ -20,6 +20,9 @@ module sync_ram
 
     // init bram with what's in bitstream
     initial begin
+        for (int i = 0; i < DEPTH; i++) begin
+            mem[i] = '0;
+        end
         if (INIT_FILE != "") begin
             $readmemh(INIT_FILE, mem);
         end
