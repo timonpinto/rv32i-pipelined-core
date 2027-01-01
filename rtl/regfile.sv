@@ -1,3 +1,8 @@
+// Register File of 32, 32-bit registers (2 combinational read ports, 1 synchronous write port)
+// Hardwired x0: writes are ignored. reads return 0
+// Internal WB-to-ID bypass (fast reg feature): same-cycle write-to-read on matching register
+// Active-low synchronous reset clears all registers to 0
+
 module regfile
     (input logic        clk,
     input  logic        rst_n,     // active-low synchronous reset
