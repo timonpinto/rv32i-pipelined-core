@@ -38,7 +38,7 @@ module regfile
             if (rs2_addr == rd_addr) rs2_data = rd_wdata;
         end
         // Fast Register File feature, where write occurs before read, considering the same reg
-        // with regards to a RAW hazard, the data is ready at end of EX, so forwarding from M
+        // allows direct W to D forwarding path, not possible otherwise unless we stall
     end
 
 endmodule
